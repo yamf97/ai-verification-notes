@@ -12,6 +12,14 @@ AI가 학술 자료를 읽고 요약하고 설명할 때, **할루시네이션(�
 
 그때는 방법을 몰랐습니다. 그 뒤 몇 달 동안 직접 재 보고, 틀리고, 고치면서 만든 규칙들이 아래에 있습니다.
 
+같은 문제를 다룬 책의 첫 문단입니다. 이 저장소를 다시 손보게 된 계기입니다.
+
+> 대규모 언어 모델은 연구상의 호기심 대상에서 프로덕션 현실로 놀라운 속도로 이동해 왔다. 이제 조직들은 고객 서비스 시스템, 콘텐츠 생성 파이프라인, 의사결정 지원 도구, 정보 추출 워크플로에 LLM을 일상적으로 내장한다. 그러나 이러한 빠른 도입은 이들 시스템이 실제로 작동하는지를 체계적으로 평가하는 우리의 역량을 앞질러 버렸다.
+>
+> "Large language models have moved from research curiosity to production reality with remarkable speed. Organizations now routinely embed LLMs in customer service systems, content generation pipelines, decision support tools, and information extraction workflows. Yet this rapid adoption has outpaced our ability to systematically evaluate whether these systems actually work."
+
+출처: Shreya Shankar, Hamel Husain, *Evals for AI Engineers: Systematically Measuring and Improving AI Applications* (O'Reilly), Preface 첫 문단. 한국어는 AI 번역을 고치지 않고 옮겼고, 영어가 원문입니다.
+
 ## 핵심 규칙 여섯 줄
 
 1. 모델이 "확신 높음"이라고 해도 검증은 건너뛰지 않는다.
