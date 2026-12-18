@@ -25,11 +25,11 @@ AI가 학술 자료를 읽고 요약하고 설명할 때, **할루시네이션(�
 
 코드 쪽에서 같은 문제를 다루는 방식(지시서, 시험 먼저, 구현하는 AI와 검토하는 AI 분리, 사람 없이 돌릴 때의 멈춤 규칙): [process.md](process.md)
 
-## 사례 (10편)
+## 사례 (12편)
 
 모든 사례는 같은 틀로 썼습니다: **무슨 일이 있었나 → 어떻게 확인했나 → 만든 규칙 → 그 뒤 → 이 사례의 한계**
 
-사례 01~05는 할루시네이션 검증, 06·08·09·10은 검증 방법 자체의 검증, 07은 프롬프트 인젝션입니다.
+사례 01~05는 할루시네이션 검증, 06·08·09·10·11·12는 검증 방법 자체의 검증, 07은 프롬프트 인젝션입니다.
 | # | 사례 | 핵심 숫자 |
 |---|---|---|
 | 01 | [모델이 "확신 높음"이라고 해도 검증은 건너뛰지 않는다](cases/01-self-confidence-gate.md) | "확신 높음" 답변 주장의 19.2%가 원문에 근거 없음 |
@@ -42,6 +42,8 @@ AI가 학술 자료를 읽고 요약하고 설명할 때, **할루시네이션(�
 | 08 | [모든 좌표가 기대는 공식은 직접 한 번 확인한다](cases/08-page-offset.md) | 쪽 번호 변환 공식이 틀린 채 노트 3개 장 |
 | 09 | [교재 없는 강의: 판서와 자막이 서로를 검사한다](cases/09-board-and-subtitles.md) | 자막 오인식, 강사 말실수 4건, 둘이 함께 틀린 곳까지 잡음. 심각 지적 3건이 점검 도구 자체의 결함 |
 | 10 | [문헌 검색도 검증한다: 정하기 전에 재고, 켜기 전에 사람이 본다](cases/10-discovery-measured.md) | 10건 표본의 "DOI 없음" → 100건에선 47%. 자동 연결 44건 사람 전수 확인 후 오연결 0. 필드 하나 차이로 서평 0건 → 20건 |
+| 11 | [검사기 통과는 근거가 아니다](cases/11-check-pass-is-not-grounding.md) | 검사기 지적 1건으로 두 번째로 깨끗한 노트가 사람 평가 꼴찌: 둥근따옴표라 인용을 하나도 못 봄. 글자 검사 오류 0 vs 다른 모델 검토 19·17건 |
+| 12 | [검토를 맡길 때는 원문을 같이 보낸다](cases/12-review-with-source.md) | 원문을 붙인 검토에서 노트 8편 지적 303건, 반영 284. 두 모델이 같이 잡은 것은 48% |
 
 ## 교육 자료에 옮길 때 달라지는 점
 
@@ -56,7 +58,7 @@ AI가 학술 자료를 읽고 요약하고 설명할 때, **할루시네이션(�
 
 ## 관련 저장소
 
-- [lecture-note-bench](https://github.com/yamf97/lecture-note-bench): 강의 영상·교재로 근거를 지키는 노트를 만드는 설치형 CLI `lnb`(자막 받기, 로컬 전사, 읽기본, 판서 장면 뽑기, 인용·시각·계산을 원문과 대조하는 검사기, 교재·슬라이드 PDF를 md로 바꿔 읽는 절차)와, 오픈 웨이트 모델 5개를 블라인드로 비교한 실험. 노트 작성 규칙은 그 저장소의 METHOD.md에 있습니다.
+- [lecture-note-bench](https://github.com/yamf97/lecture-note-bench): 강의 영상·교재로 근거를 지키는 노트를 만드는 설치형 CLI `lnb`(자막 받기, 로컬 전사, 읽기본, 판서 장면 뽑기, 교재 PDF·EPUB을 쪽·절 표시 원문으로 바꾸기, 인용·시각·계산을 원문과 대조하는 검사기, 노트 PDF 만들기)와 Claude Code 스킬 셋(강의 노트, 교재 해설 노트, 원문을 붙여 다른 계열 모델에 검토 맡기기), 오픈 웨이트 모델 5개를 블라인드로 비교한 실험([사례 11](cases/11-check-pass-is-not-grounding.md)의 1번). 노트 작성 규칙은 그 저장소의 METHOD.md에 있습니다.
 
 ## 이 기록에 대해
 
@@ -67,6 +69,6 @@ AI가 학술 자료를 읽고 요약하고 설명할 때, **할루시네이션(�
 
 ---
 
-**In English.** Case notes on keeping AI-generated summaries and explanations grounded in the source text. They come from tools I built for my own research and study. Each case runs: what happened → how it was checked → the rule I made → what changed → limits. Main findings: model self-confidence can't gate verification (19.2% of "high-confidence" claims were unsupported). Claims must be decomposed by code, not by the model (67–73% of seeded errors were never examined). A verifier's "not found" rate is not a hallucination rate (83.7% were actually in the source). Differences below the measured run-to-run noise (±2 pp) are not reported. Retrieved content is treated as data, never as instructions. The same principles carry over to textbooks, lecture videos, and student Q&A boards. A companion note (process.md) describes the development side: written specs before code, tests first, separate implementer and reviewer models, and hard stop rules for unattended AI agents.
+**In English.** Case notes on keeping AI-generated summaries and explanations grounded in the source text. They come from tools I built for my own research and study. Each case runs: what happened → how it was checked → the rule I made → what changed → limits. Main findings: model self-confidence can't gate verification (19.2% of "high-confidence" claims were unsupported). Claims must be decomposed by code, not by the model (67–73% of seeded errors were never examined). A verifier's "not found" rate is not a hallucination rate (83.7% were actually in the source). Differences below the measured run-to-run noise (±2 pp) are not reported. Retrieved content is treated as data, never as instructions. A clean checker run is not evidence of grounding: the note with the second-fewest checker failures ranked last with human readers, because its curly-quoted citations were invisible to the checker. Meaning-level review by other model families found far more than verbatim quote checks (0 errors vs. 19 and 17 confirmed issues per note). Reviewers must receive the source text: with it, two reviewers raised 303 findings on eight notes (284 adopted), and fewer than half were caught by both. The same principles carry over to textbooks, lecture videos, and student Q&A boards. A companion note (process.md) describes the development side: written specs before code, tests first, separate implementer and reviewer models, and hard stop rules for unattended AI agents.
 
 License: text under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
